@@ -29,11 +29,8 @@ Thumbs.db
 
 # Archives / backups
 *.zip
-*.sql
 *.bak
 
-# Temporary diagnostic script (must never be deployed/committed)
-/public/diag.php
 
 # Laravel caches & runtime
 /bootstrap/cache/*.php
