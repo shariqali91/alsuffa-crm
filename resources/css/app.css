@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/* Self-hosted fonts: no request to Google Fonts. */
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/PlusJakartaSans-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('/fonts/Fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Amiri'; src: url('/fonts/Amiri-arabic.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Nastaliq Urdu'; src: url('/fonts/NotoNastaliqUrdu-arabic.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+@theme {
+  /* Navy from the Al-Suffa logo (#252c41 = brand-800) */
+  --color-brand-50: #f3f4f8;
+  --color-brand-100: #e3e6ef;
+  --color-brand-200: #c6cbdc;
+  --color-brand-300: #9aa2bd;
+  --color-brand-400: #6b7596;
+  --color-brand-500: #4a5476;
+  --color-brand-600: #384160;
+  --color-brand-700: #2c3450;
+  --color-brand-800: #252c41;
+  --color-brand-900: #1b2132;
+  --color-brand-950: #121624;
+  /* Gold from the Al-Suffa logo (#cfa83f = gold-500) */
+  --color-gold-200: #f6ecc4;
+  --color-gold-300: #ecd78a;
+  --color-gold-400: #dcbc5a;
+  --color-gold-500: #cfa83f;
+  --color-gold-600: #b48a2f;
+  --color-sand-50: #fbf9f3;
+  --color-sand-100: #f6f2e7;
+  --color-sand-200: #ece5d3;
+  --color-sand-300: #ddd3ba;
+  --color-ink-400: #9a9eac;
+  --color-ink-500: #6b7083;
+  --color-ink-700: #3b4052;
+  --color-ink-800: #282d3d;
+  --color-ink-900: #1d2233;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-arabic: 'Amiri', serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-sand-50); color: var(--color-ink-900); font-family: var(--font-sans); }
+html[lang="ur"] body { font-family: var(--font-sans), var(--font-urdu); line-height: 2; }
+[x-cloak] { display: none !important; }
+
+.gold-text {
+  background: linear-gradient(100deg, #f5ef95 0%, #dcbc5a 35%, #cfa83f 65%, #b48a2f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pattern-bg { background-image: url('/brand/pattern.svg'); background-size: 80px 80px; }
+
+/* Shared controls (same look as the original app) */
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .btn-primary { @apply bg-brand-700 text-white shadow-sm hover:bg-brand-800; }
+  .btn-secondary { @apply bg-brand-50 text-brand-800 hover:bg-brand-100; }
+  .btn-ghost { @apply text-ink-700 hover:bg-sand-100; }
+  .btn-outline { @apply border border-sand-300 bg-white text-ink-800 hover:bg-sand-50; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-gold { @apply bg-gold-400 text-brand-900 shadow-sm hover:bg-gold-300; }
+  .btn-wa { @apply bg-[#1f8f4e] text-white shadow-sm hover:bg-[#187540]; }
+  .field { @apply w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none; }
+  select.field { @apply pe-8; }
+  .card { @apply rounded-2xl border border-sand-200 bg-white shadow-[0_1px_2px_rgba(16,40,30,0.04)]; }
+  .th { @apply border-b border-sand-200 bg-sand-50 px-4 py-2.5 text-start text-xs font-semibold tracking-wide whitespace-nowrap text-ink-500 uppercase; }
+  .td { @apply border-b border-sand-100 px-4 py-3 align-middle text-ink-800; }
+  .link { @apply text-brand-700 hover:underline; }
+  .label { @apply text-sm font-medium text-ink-800; }
+}
+
+@media print { .no-print { display: none !important; } }
+
+/* Page-change progress bar */
+#nav-progress { position: fixed; top: 0; inset-inline-start: 0; height: 3px; width: 0; z-index: 90; background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-500)); box-shadow: 0 0 8px rgba(207,168,63,.6); transition: width .25s ease, opacity .3s ease; opacity: 0; pointer-events: none; }
+#nav-progress.on { opacity: 1; }
+
+/* First-open splash */
+#app-splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: var(--color-brand-900) url('/brand/pattern.svg'); background-size: 80px 80px; transition: opacity .45s ease, visibility .45s; animation: splash-out .45s ease 3s forwards; }
+#app-splash[data-state="done"] { opacity: 0; visibility: hidden; pointer-events: none; }
+#app-splash img { width: 160px; height: auto; animation: splash-breathe 1.6s ease-in-out infinite; }
+.app-splash-dots { display: flex; gap: .4rem; }
+.app-splash-dots i { width: .45rem; height: .45rem; border-radius: 9999px; background: var(--color-gold-400); animation: splash-dot 1s ease-in-out infinite; }
+.app-splash-dots i:nth-child(2) { animation-delay: .15s; }
+.app-splash-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes splash-breathe { 0%, 100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes splash-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { #app-splash img, .app-splash-dots i { animation: none; } }
+@media print { #app-splash { display: none; } }
